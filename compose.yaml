@@ -16,6 +16,7 @@ services:
     environment:
       PI_WEB_PASSWORD: ${PI_WEB_PASSWORD:-}
       PI_WEB_ALLOWED_HOSTS: ${PI_WEB_ALLOWED_HOSTS:-}
+      PI_WEB_APP_NAME: ${PI_WEB_APP_NAME:-}
     volumes:
       - ./home:/home/node:Z
       - ./pi:/home/node/.pi:Z
