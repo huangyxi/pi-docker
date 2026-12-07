@@ -7,4 +7,5 @@ services:
       NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1}
     volumes:
       - ./pi-toolchain:/opt/pi-toolchain:Z
+    pids_limit: 16384
     restart: always
