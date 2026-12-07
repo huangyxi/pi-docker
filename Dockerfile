@@ -33,7 +33,7 @@ RUN	test -x "${INSTALL_DIR}/bin/pi-web"
 
 FROM	base AS pnpm
 RUN	--mount=type=cache,target=/root/.npm <<-EOF
-	npm install --global pnpm
+	npm install --global --allow-scripts=pnpm pnpm
 EOF
 RUN	test -x "/usr/local/bin/pnpm"
 
@@ -71,10 +71,10 @@ COPY	--from=pnpm --link /usr/local/lib/node_modules/pnpm /usr/local/lib/node_mod
 RUN	<<-EOF
 	cd /usr/local/bin
 	ln -sf /app/bin/pi pi
-	ln -sf ../lib/node_modules/pnpm/bin/pnpx.mjs pn
-	ln -sf ../lib/node_modules/pnpm/bin/pnpm.mjs pnpm
-	ln -sf ../lib/node_modules/pnpm/bin/pnpx.mjs pnpx
-	ln -sf ../lib/node_modules/pnpm/bin/pnpx.mjs pnx
+	ln -sf ../lib/node_modules/pnpm/pn pn
+	ln -sf ../lib/node_modules/pnpm/pnpm pnpm
+	ln -sf ../lib/node_modules/pnpm/pnpx pnpx
+	ln -sf ../lib/node_modules/pnpm/pnx pnx
 EOF
 
 
