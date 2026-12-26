@@ -29,6 +29,14 @@ RUN	--mount=type=cache,target=/root/.npm <<-EOF
 	ln -sf ../node_modules/.bin/pi-web bin/pi-web
 EOF
 RUN	test -x "${INSTALL_DIR}/bin/pi-web"
+# agegr/pi-web @ 0f36ef5500b2acf32520883d3a5fb1f5c837a395
+RUN	<<-EOF
+	NEXT_DIR="${INSTALL_DIR}/node_modules/@agegr/pi-web/.next"
+	chown root:node "${NEXT_DIR}" "${NEXT_DIR}/server"
+	chmod 1775 "${NEXT_DIR}" "${NEXT_DIR}/server"
+	chown node:node "${NEXT_DIR}/prerender-manifest.json" "${NEXT_DIR}/server/preview-props.json"
+EOF
+
 
 
 FROM	base AS pnpm
